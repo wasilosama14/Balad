@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طعم البلد - القراصة، الكسرة، العصيدة</title>
+    <style>
+        :root {
+            /* ألوان مستوحاة من القمح والخبز */
+            --light-wheat: #F3E6C9;
+            --warm-beige: #F6E7B4;
+            --crust-brown: #C36A2B;
+            --deep-brown: #7A3F19;
+            --accent-gold: #BFA16A;
+            --text-dark: #2D1B07;
+            --text-light: #5C4A32;
+            --white: #FFFFFF;
+            --shadow: rgba(122, 63, 25, 0.1);
+        }
+
+        /* إعدادات عامة */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Kufi Arabic', 'Amiri', Tahoma, Arial, sans-serif;
+            direction: rtl;
+            background-color: var(--light-wheat);
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 15px;
+            margin: 0 auto;
+        }
+
+        /* الشريط العلوي للجوال */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            box-shadow: 0 2px 10px var(--shadow);
+            z-index: 1000;
+            height: 60px;
+        }
+
+        .navbar {
+            padding: 0;
+            height: 100%;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+            padding: 0 15px;
+        }
+
+        .logo h1 {
+            color: var(--deep-brown);
+            font-size: 1.4rem;
+            white-space: nowrap;
+        }
+
+        /* قائمة الجوال */
+        .nav-menu {
+            position: fixed;
+            top: 60px;
+            right: -100%;
+            width: 80%;
+            height: calc(100vh - 60px);
+            background: var(--white);
+            box-shadow: -2px 0 10px var(--shadow);
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .nav-menu.active {
+            right: 0;
+        }
+
+        .nav-item {
+            margin: 10px 0;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 12px 0;
+            display: block;
+            border-bottom: 1px solid var(--light-wheat);
+        }
+
+        /* زر القائمة للجوال */
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--deep-brown);
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* قسم البطل للجوال */
+        .hero {
+            padding: 80px 15px 40px;
+            background: linear-gradient(135deg, var(--warm-beige) 0%, var(--light-wheat) 100%);
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 2rem;
+            color: var(--deep-brown);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+            background: var(--warm-beige);
+        }
+
+        /* الأزرار للجوال */
+        .btn {
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--crust-brown);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--deep-brown);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--crust-brown);
+            border-color: var(--crust-brown);
+        }
+
+        .btn-secondary:hover {
+            background: var(--crust-brown);
+            color: var(--white);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--deep-brown);
+            border: 2px solid var(--deep-brown);
+            padding: 12px 20px;
+            width: auto;
+        }
+
+        .btn-outline:hover {
+            background: var(--deep-brown);
+            color: var(--white);
+        }
+
+        /* العناوين للجوال */
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--deep-brown);
+            margin-bottom: 2rem;
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 3px;
+            background: var(--crust-brown);
+        }
+
+        /* قسم المنتجات للجوال */
+        .products {
+            padding: 50px 0;
+            background: var(--white);
+        }
+
+        .products-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: var(--warm-beige);
+        }
+
+        .product-content {
+            padding: 1.2rem;
+            text-align: center;
+        }
+
+        .product-content h3 {
+            color: var(--deep-brown);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+
+        /* قسم المميزات للجوال */
+        .features {
+            padding: 50px 0;
+            background: var(--light-wheat);
+        }
+
+        .features-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: transform 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h3 {
+            color: var(--deep-brown);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        /* المعرض للجوال */
+        .gallery-preview {
+            padding: 50px 0;
+            background: var(--white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            background: var(--warm-beige);
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.03);
+        }
+
+        /* قسم من نحن للجوال */
+        .about {
+            padding: 50px 0;
+            background: var(--light-wheat);
+        }
+
+        .about .container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+            background: var(--warm-beige);
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .about-content p {
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        /* قسم التواصل للجوال */
+        .contact {
+            padding: 50px 0;
+            background: var(--white);
+        }
+
+        .contact-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--deep-brown);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--warm-beige);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--crust-brown);
+        }
+
+        .contact-info {
+            background: var(--light-wheat);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .contact-details p {
+            margin: 1rem 0;
+            font-size: 1rem;
+        }
+
+        .working-hours {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--warm-beige);
+        }
+
+        /* قسم الموقع للجوال */
+        .location {
+            padding: 50px 0;
+            background: var(--light-wheat);
+        }
+
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow);
+            margin-bottom: 1.5rem;
+        }
+
+        .location-info {
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        /* صفحات المنتجات للجوال */
+        .product-page {
+            padding: 70px 0 30px;
+            background: var(--light-wheat);
+            min-height: 100vh;
+        }
+
+        .product-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .product-image-large img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+            background: var(--warm-beige);
+        }
+
+        .product-info h1 {
+            color: var(--deep-brown);
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+
+        .product-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .product-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .product-details h3 {
+            color: var(--deep-brown);
+            margin: 1.2rem 0 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .product-details ul {
+            list-style: none;
+            padding-right: 1rem;
+        }
+
+        .product-details ul li {
+            padding: 0.5rem 0;
+            position: relative;
+            text-align: right;
+        }
+
+        .product-details ul li::before {
+            content: '•';
+            color: var(--crust-brown);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: -1em;
+        }
+
+        .price-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--warm-beige);
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--deep-brown);
+        }
+
+        /* إخفاء الأقسام */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* التذييل للجوال */
+        .footer {
+            background: var(--deep-brown);
+            color: var(--white);
+            padding: 30px 0 15px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--warm-beige);
+            text-align: center;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--light-wheat);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--warm-beige);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--accent-gold);
+            font-size: 0.9rem;
+        }
+
+        /* تأثيرات الظهور */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--crust-brown);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 10px var(--shadow);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل العلوي للجوال -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>طعم البلد</h1>
+                </div>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item"><a href="#home" class="nav-link" onclick="showPage('home'); toggleMenu()">الرئيسية</a></li>
+                    <li class="nav-item"><a href="#about" class="nav-link" onclick="showPage('about'); toggleMenu()">من نحن</a></li>
+                    <li class="nav-item"><a href="#products" class="nav-link" onclick="showPage('products'); toggleMenu()">المنتجات</a></li>
+                    <li class="nav-item"><a href="#gallery" class="nav-link" onclick="showPage('gallery'); toggleMenu()">المعرض</a></li>
+                    <li class="nav-item"><a href="#contact" class="nav-link" onclick="showPage('contact'); toggleMenu()">التواصل</a></li>
+                    <li class="nav-item"><a href="#location" class="nav-link" onclick="showPage('location'); toggleMenu()">الموقع</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- زر العودة للأعلى -->
+    <a href="#" class="back-to-top" id="backToTop">↑</a>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="home-page" class="page-section active">
+        <!-- قسم البطل -->
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">طعم البلد </h1>
+                <p class="hero-description">نقدم لكم أطباقنا التقليدية الأصيلة بنكهات تذكرك ببيت العائلة</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showPage('about')">تعرّف علينا</button>
+                    <button class="btn btn-secondary" onclick="showPage('products')">تصفح المنتجات</button>
+                </div>
+                <div class="hero-image">
+                   
+                    <!-- صورة رئيسية: مجموعة من الأطباق السودانية التقليدية مرتبة بشكل جميل -->
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم المنتجات -->
+        <section class="products">
+            <div class="container">
+                <h2 class="section-title">منتجاتنا</h2>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="qorasa.jpg" alt="القراصة">
+                            <!-- صورة القراصة: خبز القراصة الذهبي المقرمش -->
+                        </div>
+                        <div class="product-content">
+                            <h3>القراصة</h3>
+                            <p>خبز تقليدي مقرمش يقدم مع الأطباق السودانية المختلفة</p>
+                            <button class="btn btn-outline" onclick="showProduct('qurasa')">تعرف أكثر</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="kissra.jpg" alt="الكسرة">
+                            <!-- صورة الكسرة: عجينة الكسرة الناعمة في صحن تقليدي -->
+                        </div>
+                        <div class="product-content">
+                            <h3>الكسرة</h3>
+                            <p>عجينة ناعمة تقدم مع المرق واللحوم والخضروات</p>
+                            <button class="btn btn-outline" onclick="showProduct('kisra')">تعرف أكثر</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="assida.jpg" alt="العصيدة">
+                            <!-- صورة العصيدة: العصيدة البيضاء في صحن تقليدي -->
+                        </div>
+                        <div class="product-content">
+                            <h3>العصيدة</h3>
+                            <p>طبق دسم ومغذي من الذرة يقدم مع المرق واللحوم</p>
+                            <button class="btn btn-outline" onclick="showProduct('aseeda')">تعرف أكثر</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم لماذا تختارنا -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">لماذا تختار طعم البلد؟</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">🥘</div>
+                        <h3>أصالة الطعم</h3>
+                        <p>نحافظ على الوصفات التقليدية الأصيلة كما كانت في بيوت السودان</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🌾</div>
+                        <h3>مكونات طازجة</h3>
+                        <p>نستخدم أفضل المكونات الطبيعية والخالية من المواد الحافظة</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">👩‍🍳</div>
+                        <h3>خبرة متوارثة</h3>
+                        <p>وصفات متوارثة عبر الأجيال تقدم بأيدي خبراء الطهي التقليدي</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- معرض مصغر -->
+        <section class="gallery-preview">
+            <div class="container">
+                <h2 class="section-title">صور من معرضنا</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assida.jpg" alt="العصيدة">
+                        <!-- صورة العصيدة -->
+                    </div>
+                    <div class="gallery-item">
+                        <img src="kissra.jpg" alt="الكسرة">
+                        <!-- صورة الكسرة -->
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="showPage('gallery')" style="width: 100%;">شاهد المزيد</button>
+            </div>
+        </section>
+    </section>
+
+    <!-- صفحة من نحن -->
+    <section id="about-page" class="page-section">
+        <div class="about">
+            <div class="container">
+                <h2 class="section-title">من نحن</h2>
+                <div class="about-content">
+                    <p>نحن في "طعم البلد" نحرص على تقديم القراصة والكسرة والعصيدة الأصيلة بنكهات البيت السوداني وبجودة عالية تعكس تراثنا وتاريخنا العريق.</p>
+                    <p>تأسست شركتنا عام 2010 بهدف الحفاظ على المأكولات السودانية التقليدية وتقديمها للأجيال الجديدة بمذاقها الأصيل.</p>
+                    <p>نفتخر بتقديم منتجاتنا باستخدام المكونات الطازجة والوصفات المتوارثة عبر الأجيال، مع الالتزام بأعلى معايير النظافة والجودة.</p>
+                </div>
+                <div class="about-image">
+                
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة المنتجات الرئيسية -->
+    <section id="products-page" class="page-section">
+        <div class="products">
+            <div class="container">
+                <h2 class="section-title">منتجاتنا التقليدية</h2>
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="qorasa.jpg" alt="القراصة">
+                        </div>
+                        <div class="product-content">
+                            <h3>القراصة</h3>
+                            <p>خبز تقليدي مقرمش يقدم مع الأطباق السودانية المختلفة</p>
+                            <button class="btn btn-outline" onclick="showProduct('qurasa')">تعرف أكثر</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="kissra.jpg" alt="الكسرة">
+                        </div>
+                        <div class="product-content">
+                            <h3>الكسرة</h3>
+                            <p>عجينة ناعمة تقدم مع المرق واللحوم والخضروات</p>
+                            <button class="btn btn-outline" onclick="showProduct('kisra')">تعرف أكثر</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="assida.jpg" alt="العصيدة">
+                        </div>
+                        <div class="product-content">
+                            <h3>العصيدة</h3>
+                            <p>طبق دسم ومغذي من الذرة يقدم مع المرق واللحوم</p>
+                            <button class="btn btn-outline" onclick="showProduct('aseeda')">تعرف أكثر</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة القراصة -->
+    <section id="qurasa-page" class="page-section product-page">
+        <div class="container">
+            <div class="product-detail">
+                <div class="product-image-large">
+                    <img src="qorasa.jpg" alt="القراصة">
+                    <!-- صورة تفصيلية للقراصة -->
+                </div>
+                <div class="product-info">
+                    <h1>القراصة</h1>
+                    <p class="product-description">
+                        القراصة هي خبز سوداني تقليدي مقرمش يُحضّر من دقيق القمح والملح والماء، 
+                        ثم يُقلى في الزيت حتى يصبح ذهبياً ومقرمشاً. تتميز القراصة بقوامها الهش 
+                        ونكهتها الغنية التي تتناسب مع جميع الأطباق السودانية التقليدية.
+                    </p>
+                    <div class="product-details">
+                        <h3>المكونات:</h3>
+                        <ul>
+                            <li>دقيق القمح</li>
+                            <li>ماء</li>
+                            <li>ملح</li>
+                            <li>زيت نباتي للقلي</li>
+                        </ul>
+                        <h3>طريقة التقديم:</h3>
+                        <p>تقدم القراصة ساخنة مع المرق واللحوم أو مع الشاي السوداني التقليدي.</p>
+                    </div>
+                    <div class="price-section">
+                        <span class="price">25 جنيه</span>
+                        <button class="btn btn-primary" onclick="showPage('contact')">اطلب الآن</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة الكسرة -->
+    <section id="kisra-page" class="page-section product-page">
+        <div class="container">
+            <div class="product-detail">
+                <div class="product-image-large">
+                    <img src="kissra.jpg" alt="الكسرة">
+                    <!-- صورة تفصيلية للكسرة -->
+                </div>
+                <div class="product-info">
+                    <h1>الكسرة</h1>
+                    <p class="product-description">
+                        الكسرة هي عجينة ناعمة ورقيقة تُحضّر من دقيق الذرة وتُطهى على سطح ساخن 
+                        حتى تنضج. تتميز الكسرة بقوامها الناعم ونكهتها المميزة التي تتناسب مع 
+                        المرق واليخنات السودانية المختلفة.
+                    </p>
+                    <div class="product-details">
+                        <h3>المكونات:</h3>
+                        <ul>
+                            <li>دقيق الذرة</li>
+                            <li>ماء</li>
+                            <li>ملح</li>
+                            <li>خميرة طبيعية</li>
+                        </ul>
+                        <h3>طريقة التقديم:</h3>
+                        <p>تقدم الكسرة مع المرق واللحوم أو الخضروات، ويمكن لفها أو تقطيعها حسب الرغبة.</p>
+                    </div>
+                    <div class="price-section">
+                        <span class="price">30 جنيه</span>
+                        <button class="btn btn-primary" onclick="showPage('contact')">اطلب الآن</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة العصيدة -->
+    <section id="aseeda-page" class="page-section product-page">
+        <div class="container">
+            <div class="product-detail">
+                <div class="product-image-large">
+                    <img src="assida.jpg" alt="العصيدة">
+                    <!-- صورة تفصيلية للعصيدة -->
+                </div>
+                <div class="product-info">
+                    <h1>العصيدة</h1>
+                    <p class="product-description">
+                        العصيدة طبق سوداني تقليدي مغذي يُحضّر من دقيق الذرة أو القمح، 
+                        وتُطهى مع الماء حتى تصبح عجينة متماسكة وناعمة. تتميز العصيدة 
+                        بقوامها الكريمي ونكهتها الغنية التي تجعلها طبقاً رئيسياً في المطبخ السوداني.
+                    </p>
+                    <div class="product-details">
+                        <h3>المكونات:</h3>
+                        <ul>
+                            <li>دقيق الذرة أو القمح</li>
+                            <li>ماء</li>
+                            <li>ملح</li>
+                            <li>زبدة أو سمن</li>
+                        </ul>
+                        <h3>طريقة التقديم:</h3>
+                        <p>تقدم العصيدة مع المرق واللحوم أو الخضروات، وتُشكل في الصحن بشكل دائري تقليدي.</p>
+                    </div>
+                    <div class="price-section">
+                        <span class="price">35 جنيه</span>
+                        <button class="btn btn-primary" onclick="showPage('contact')">اطلب الآن</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة المعرض -->
+    <section id="gallery-page" class="page-section">
+        <div class="gallery-preview">
+            <div class="container">
+                <h2 class="section-title">معرض الصور</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assida.jpg" alt="العصيدة">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="kissra.jpg" alt="الكسرة">
+                    </div>
+                    <div class="gallery-item">
+                        
+                    </div>
+                    <div class="gallery-item">
+                        
+                    </div>
+                    <div class="gallery-item">
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة التواصل -->
+    <section id="contact-page" class="page-section">
+        <div class="contact">
+            <div class="container">
+                <h2 class="section-title">طرق التواصل</h2>
+                <div class="contact-content">
+                    <div class="contact-form">
+                        <form class="form">
+                            <div class="form-group">
+                                <label for="name">الاسم الكامل</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">رقم الهاتف</label>
+                                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">الرسالة</label>
+                                <textarea id="message" name="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">إرسال الطلب</button>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                        <h3>للطلبات السريعة</h3>
+                        <p>يمكنكم التواصل معنا عبر الهاتف أو واتساب:</p>
+                        <div class="contact-details">
+                            <p>📞 0123456789</p>
+                            <p>📱 0987654321</p>
+                            <p>✉️ albaladfood@gmail.com</p>
+                        </div>
+                        <div class="working-hours">
+                            <h4>أوقات العمل</h4>
+                            <p>الأحد - الخميس: 8 صباحاً - 10 مساءً</p>
+                            <p>الجمعة - السبت: 2 ظهراً - 11 مساءً</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة الموقع -->
+    <section id="location-page" class="page-section">
+        <div class="location">
+            <div class="container">
+                <h2 class="section-title">موقع المتجر</h2>
+                <div class="map-container">
+                    <iframe src="#" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    <!-- رابط خريطة جوجل -->
+                </div>
+                <div class="location-info">
+                    <p>📍 العنوان: الخرطوم، السودان</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>طعم البلد</h3>
+                    <p>نقدم لكم أطيب المأكولات السودانية التقليدية بأصالة وذوق</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home" onclick="showPage('home')">الرئيسية</a></li>
+                        <li><a href="#about" onclick="showPage('about')">من نحن</a></li>
+                        <li><a href="#products" onclick="showPage('products')">المنتجات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تابعونا</h4>
+                    <div class="social-links">
+                        <a href="#">فيسبوك</a>
+                        <a href="#">إنستغرام</a>
+                        <a href="#">تويتر</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 طعم البلد. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // دالة لعرض الصفحة المحددة
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            const targetPage = document.getElementById(pageId + '-page');
+            if (targetPage) {
+                targetPage.classList.add('active');
+                targetPage.classList.add('fade-in');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // دالة لعرض صفحة المنتج
+        function showProduct(product) {
+            const productPages = {
+                'qurasa': 'qurasa',
+                'kisra': 'kisra',
+                'aseeda': 'aseeda'
+            };
+            
+            showPage(productPages[product]);
+        }
+
+        // دالة لقائمة الجوال
+        function toggleMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // إغلاق القائمة عند النقر خارجها
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu');
+            const menuToggle = document.querySelector('.menu-toggle');
+            
+            if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+
+        // زر العودة للأعلى
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // عرض الصفحة الرئيسية عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>
